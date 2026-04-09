@@ -857,7 +857,7 @@ footer {
 </div>
 <script>
 async function sha256(m){const e=new TextEncoder().encode(m);const h=await crypto.subtle.digest('SHA-256',e);return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('');}
-async function authCheck(){const pw=document.getElementById('auth-pw').value;const hash=await sha256(pw);if(hash==='a2c87c510e24126cd1e75e29bac02e3eb051fea2e3afb0ba39498eab8bc2ef86'){document.getElementById('auth-gate').style.display='none';sessionStorage.setItem('bp-auth','1');}else{document.getElementById('auth-err').style.display='block';document.getElementById('auth-pw').value='';}}
+async function authCheck(){const pw=document.getElementById('auth-pw').value;const hash=await sha256(pw);if(hash==='33ecde83dc55eba7dc0c3aa1673638e94b1ac67b832ea2c35cc7336c28f94cf2'){document.getElementById('auth-gate').style.display='none';sessionStorage.setItem('bp-auth','1');}else{document.getElementById('auth-err').style.display='block';document.getElementById('auth-pw').value='';}}
 if(sessionStorage.getItem('bp-auth')==='1'){document.addEventListener('DOMContentLoaded',()=>{document.getElementById('auth-gate').style.display='none';});}
 </script>
 
