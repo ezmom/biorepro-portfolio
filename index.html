@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>バイオリプロ — AIパク広告戦略ポートフォリオ</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #12121a;
+  --bg3: #1a1a26;
+  --border: rgba(255,255,255,0.08);
+  --text: #e8e8f0;
+  --text2: #9898b0;
+  --green: #52B788;
+  --green-dim: rgba(82,183,136,0.15);
+  --accent: #7c6fff;
+  --accent-dim: rgba(124,111,255,0.15);
+  --fact: #52B788;
+  --infer: #f59e0b;
+  --fact-bg: rgba(82,183,136,0.1);
+  --infer-bg: rgba(245,158,11,0.1);
+}
+[data-theme="light"] {
+  --bg: #f5f5f0;
+  --bg2: #ebebE5;
+  --bg3: #e0e0da;
+  --border: rgba(0,0,0,0.1);
+  --text: #1a1a26;
+  --text2: #5a5a70;
+  --green: #1B4332;
+  --green-dim: rgba(27,67,50,0.1);
+  --accent: #5b4de0;
+  --accent-dim: rgba(91,77,224,0.1);
+  --fact-bg: rgba(27,67,50,0.08);
+  --infer-bg: rgba(180,100,0,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* ---- STICKY NAV ---- */
+#site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,10,15,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 52px;
+}
+[data-theme="light"] #site-header { background: rgba(245,245,240,0.92); }
+.nav-brand {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nav-links {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  flex: 1;
+  list-style: none;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--bg3); }
+.nav-theme {
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ---- HERO ---- */
+#hero {
+  padding: 80px 24px 60px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+.hero-tagline {
+  font-size: clamp(14px, 2vw, 18px);
+  color: var(--green);
+  font-weight: 600;
+  margin-bottom: 32px;
+  font-style: italic;
+}
+.belief-shift {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 40px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+  align-items: center;
+}
+.bs-before, .bs-after {
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.bs-before { background: rgba(255,100,100,0.08); border: 1px solid rgba(255,100,100,0.2); }
+.bs-after { background: var(--green-dim); border: 1px solid rgba(82,183,136,0.3); }
+.bs-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 8px; }
+.bs-before .bs-label { color: #f87171; }
+.bs-after .bs-label { color: var(--green); }
+.bs-arrow { font-size: 24px; color: var(--text2); text-align: center; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.stat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 16px;
+  text-align: center;
+}
+.stat-icon { font-size: 22px; margin-bottom: 8px; }
+.stat-num { font-size: 28px; font-weight: 800; color: var(--green); line-height: 1; margin-bottom: 4px; }
+.stat-label { font-size: 11px; color: var(--text2); }
+
+.effort-card {
+  background: var(--accent-dim);
+  border: 1px solid rgba(124,111,255,0.25);
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: 13px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.effort-card strong { color: var(--accent); }
+
+/* ---- SECTION COMMON ---- */
+.section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.act-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.section-title {
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.section-desc {
+  font-size: 14px;
+  color: var(--text2);
+  margin-top: 8px;
+}
+
+/* ---- DATA LABELS ---- */
+.fact-tag, .infer-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.fact-tag { background: var(--fact-bg); color: var(--fact); border: 1px solid rgba(82,183,136,0.3); }
+.infer-tag { background: var(--infer-bg); color: var(--infer); border: 1px solid rgba(245,158,11,0.3); }
+
+/* ---- ACT DIVIDER ---- */
+.act-divider {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+}
+.act-divider-inner {
+  background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.act-divider-arrow { font-size: 28px; color: var(--green); flex-shrink: 0; }
+.act-divider-text { font-size: 14px; line-height: 1.6; }
+.act-divider-text strong { color: var(--green); }
+
+/* ---- N1 SECTION ---- */
+.n1-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+@media (max-width: 600px) { .n1-grid { grid-template-columns: 1fr; } }
+.n1-persona-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  grid-column: 1 / -1;
+}
+.n1-persona-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+.n1-persona-sub { font-size: 12px; color: var(--text2); margin-bottom: 16px; }
+.n1-persona-detail { font-size: 13px; line-height: 1.8; }
+.pain-level { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.pain-dots { display: flex; gap: 4px; }
+.pain-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--border);
+}
+.pain-dot.filled { background: #f87171; }
+
+.layer-score-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.layer-score-card.selected { border-color: rgba(82,183,136,0.5); background: var(--green-dim); }
+.layer-score-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.layer-score-num { font-size: 28px; font-weight: 800; color: var(--green); }
+.layer-score-why { font-size: 11px; color: var(--text2); margin-top: 6px; line-height: 1.5; }
+.selected-badge {
+  display: inline-block;
+  font-size: 9px; font-weight: 700;
+  padding: 2px 6px; border-radius: 3px;
+  background: var(--green); color: #fff;
+  margin-left: 6px; vertical-align: middle;
+}
+
+.life-scene-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.life-scene {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 600px) { .life-scene { grid-template-columns: 1fr; } }
+.life-scene-time { font-size: 11px; font-weight: 700; color: var(--green); }
+.life-scene-text { font-size: 13px; line-height: 1.6; }
+.life-scene-voice { font-size: 12px; color: var(--text2); font-style: italic; margin-top: 4px; }
+
+/* ---- CONCEPT SECTION ---- */
+.concept-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.concept-step {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: start;
+}
+.concept-step-num {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: var(--accent);
+}
+.concept-step-content { flex: 1; }
+.concept-step-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.concept-step-body { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+.hypothesis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+@media (max-width: 600px) { .hypothesis-grid { grid-template-columns: 1fr; } }
+.hypothesis-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.hypothesis-card.primary { border-color: rgba(82,183,136,0.5); }
+.hyp-layer { font-size: 10px; font-weight: 700; color: var(--text2); letter-spacing: 0.08em; margin-bottom: 6px; }
+.hyp-concept { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+.hyp-copy-a { font-size: 13px; color: var(--green); font-weight: 600; margin-bottom: 2px; }
+.hyp-copy-b { font-size: 12px; color: var(--text2); }
+
+.hook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.hook-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.hook-angle { font-size: 10px; color: var(--text2); letter-spacing: 0.08em; margin-bottom: 4px; font-weight: 600; }
+.hook-text { font-size: 13px; font-weight: 600; line-height: 1.4; }
+.hook-layer { font-size: 10px; color: var(--green); margin-top: 4px; }
+
+/* ---- BANNER SECTION ---- */
+.cr-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+}
+.cr-tab {
+  padding: 10px 20px;
+  border-radius: 8px 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  background: none;
+  color: var(--text2);
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-bottom: none;
+  transition: all 0.2s;
+  position: relative;
+  bottom: -1px;
+}
+.cr-tab[aria-selected="true"] {
+  background: var(--bg2);
+  color: var(--text);
+  border-color: var(--border);
+  border-bottom-color: var(--bg2);
+}
+.cr-panel { display: none; }
+.cr-panel.active { display: block; }
+
+.layer-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.layer-tab {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.layer-tab[aria-selected="true"] {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+.layer-desc {
+  font-size: 13px;
+  color: var(--text2);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.banner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.banner-thumb {
+  background: var(--bg2);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.banner-thumb:hover { border-color: var(--green); transform: translateY(-2px); }
+.banner-thumb.selected { border-color: var(--green); box-shadow: 0 0 0 3px rgba(82,183,136,0.25); }
+.banner-thumb img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+}
+.banner-thumb-info {
+  padding: 8px;
+}
+.banner-thumb-num { font-size: 10px; color: var(--text2); margin-bottom: 2px; }
+.banner-thumb-hook { font-size: 11px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---- MOCKUP ---- */
+.mockup-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+@media (max-width: 700px) { .mockup-section { grid-template-columns: 1fr; } }
+
+.mock-container { }
+.mock-label {
+  font-size: 11px; font-weight: 700; color: var(--text2);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* Instagram Feed mockup */
+.mock-instagram {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #dbdbdb;
+  max-width: 380px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.mock-ig-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  gap: 10px;
+}
+.mock-ig-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  flex-shrink: 0;
+}
+.mock-ig-name { font-size: 13px; font-weight: 600; color: #262626; line-height: 1.2; }
+.mock-ig-ad-badge { font-size: 11px; color: #8e8e8e; }
+.mock-ig-image img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+}
+.mock-ig-actions {
+  display: flex;
+  padding: 8px 12px;
+  gap: 16px;
+  align-items: center;
+}
+.mock-ig-action { font-size: 22px; }
+.mock-ig-save { margin-left: auto; font-size: 22px; }
+.mock-ig-likes { padding: 0 12px; font-size: 13px; font-weight: 600; color: #262626; }
+.mock-ig-caption {
+  padding: 4px 12px 12px;
+  font-size: 13px;
+  color: #262626;
+  line-height: 1.5;
+}
+.mock-ig-caption strong { font-weight: 700; }
+
+/* Facebook Feed mockup */
+.mock-facebook {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  max-width: 380px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+}
+.mock-fb-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 10px;
+}
+.mock-fb-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1B4332, #52B788);
+  flex-shrink: 0;
+}
+.mock-fb-meta { flex: 1; }
+.mock-fb-name { font-size: 14px; font-weight: 700; color: #050505; }
+.mock-fb-sponsored { font-size: 12px; color: #65676b; display: flex; align-items: center; gap: 4px; }
+.mock-fb-primary-text {
+  padding: 0 16px 12px;
+  font-size: 14px;
+  color: #050505;
+  line-height: 1.6;
+}
+.mock-fb-image img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+}
+.mock-fb-footer {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  gap: 12px;
+  border-top: 1px solid #ddd;
+}
+.mock-fb-headline { flex: 1; }
+.mock-fb-headline-text { font-size: 13px; font-weight: 700; color: #050505; line-height: 1.3; }
+.mock-fb-sub { font-size: 12px; color: #65676b; }
+.mock-fb-cta {
+  background: #e4e6eb;
+  color: #050505;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 6px;
+  white-space: nowrap;
+  border: none;
+  cursor: default;
+}
+
+/* ---- AD TEXT BLOCK ---- */
+.ad-text-block {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.ad-text-title { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--text2); margin-bottom: 14px; text-transform: uppercase; }
+.ad-text-row { margin-bottom: 12px; }
+.ad-text-label { font-size: 10px; color: var(--text2); font-weight: 600; letter-spacing: 0.06em; margin-bottom: 3px; }
+.ad-text-value { font-size: 13px; line-height: 1.6; font-weight: 500; }
+.ad-text-primary { font-size: 14px; font-weight: 600; }
+
+/* ---- STRATEGY CONTEXT ---- */
+.context-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.context-card-title { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 14px; text-transform: uppercase; }
+.context-table { width: 100%; border-collapse: collapse; }
+.context-table tr { border-bottom: 1px solid var(--border); }
+.context-table tr:last-child { border-bottom: none; }
+.context-table td {
+  padding: 10px 8px;
+  font-size: 12px;
+  vertical-align: top;
+}
+.context-table td:first-child { color: var(--text2); width: 36%; font-weight: 600; }
+.context-table td:last-child { color: var(--text); }
+
+/* ---- ARTICLE LP ---- */
+.lp-section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.lp-section-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+.lp-sec-num { font-size: 10px; color: var(--text2); font-weight: 700; margin-bottom: 4px; }
+.lp-sec-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.lp-sec-emotion { font-size: 11px; color: var(--text2); }
+
+.emotion-arc {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.emotion-arc-title { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--text2); margin-bottom: 16px; text-transform: uppercase; }
+.arc-flow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.arc-point {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11px;
+  text-align: center;
+  min-width: 70px;
+}
+.arc-point .arc-sec { font-size: 9px; color: var(--text2); font-weight: 700; }
+.arc-point .arc-em { font-size: 14px; }
+.arc-arrow { color: var(--text2); font-size: 14px; }
+
+.fv-preview-block {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+@media (max-width: 600px) { .fv-preview-block { grid-template-columns: 1fr; } }
+.fv-phone-frame {
+  width: 180px;
+  background: #1a1a2e;
+  border-radius: 24px;
+  padding: 12px;
+  border: 2px solid #333;
+  flex-shrink: 0;
+}
+.fv-phone-notch {
+  width: 60px;
+  height: 8px;
+  background: #333;
+  border-radius: 4px;
+  margin: 0 auto 8px;
+}
+.fv-phone-screen {
+  border-radius: 14px;
+  overflow: hidden;
+}
+.fv-phone-screen img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.fv-phone-link {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--green);
+  text-align: center;
+  text-decoration: none;
+}
+.fv-info { flex: 1; }
+
+/* ---- LIGHTBOX ---- */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,0.9);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+#lightbox.open { display: flex; }
+#lightbox img {
+  max-height: 90vh;
+  max-width: 100%;
+  border-radius: 8px;
+  object-fit: contain;
+}
+#lightbox-close {
+  position: absolute;
+  top: 20px; right: 24px;
+  background: none; border: none;
+  color: #fff; font-size: 32px;
+  cursor: pointer; line-height: 1;
+}
+#lightbox-caption {
+  position: absolute;
+  bottom: 24px;
+  left: 50%; transform: translateX(-50%);
+  color: #fff; font-size: 13px;
+  background: rgba(0,0,0,0.6);
+  padding: 8px 16px; border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* ---- COMING SOON ---- */
+.coming-soon {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--text2);
+}
+.coming-soon-icon { font-size: 40px; margin-bottom: 12px; }
+.coming-soon-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+.coming-soon-desc { font-size: 13px; }
+
+/* ---- EPILOGUE ---- */
+.n1-report-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+@media (max-width: 600px) { .n1-report-grid { grid-template-columns: 1fr; } }
+.n1-report-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.n1-report-card-title { font-size: 11px; font-weight: 700; color: var(--text2); letter-spacing: 0.08em; margin-bottom: 10px; text-transform: uppercase; }
+.n1-report-card ul { padding-left: 0; list-style: none; }
+.n1-report-card li {
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+}
+.n1-report-card li:last-child { border-bottom: none; }
+.n1-report-card li::before { content: "→"; color: var(--green); flex-shrink: 0; }
+
+.next-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 40px;
+}
+.next-step-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.next-step-num { font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 8px; }
+.next-step-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+.next-step-desc { font-size: 12px; color: var(--text2); line-height: 1.6; }
+
+/* ---- FOOTER ---- */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text2);
+  max-width: 900px;
+  margin: 0 auto;
+}
+.legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+/* ---- BRAND GUARD ---- */
+.ng-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ng-word {
+  background: rgba(248,113,113,0.1);
+  border: 1px solid rgba(248,113,113,0.25);
+  color: #f87171;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+@media (max-width: 700px) {
+  .belief-shift { grid-template-columns: 1fr; }
+  .bs-arrow { transform: rotate(90deg); }
+}
+</style>
+</head>
+<body>
+<!-- ======== Password Gate ======== -->
+<div id="auth-gate" style="position:fixed;inset:0;z-index:99999;background:#0a0a0f;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,sans-serif;">
+  <div style="text-align:center;max-width:360px;padding:40px;">
+    <div style="font-size:40px;margin-bottom:16px;">&#128274;</div>
+    <h1 style="color:#e8e8f0;font-size:18px;font-weight:600;margin-bottom:8px;">Protected Portfolio</h1>
+    <p style="color:#9898b0;font-size:13px;margin-bottom:24px;">閲覧にはパスワードが必要です</p>
+    <input id="auth-pw" type="password" placeholder="Password" autofocus
+      style="width:100%;padding:12px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:#12121a;color:#e8e8f0;font-size:15px;outline:none;margin-bottom:12px;"
+      onkeydown="if(event.key==='Enter')authCheck()">
+    <button onclick="authCheck()"
+      style="width:100%;padding:12px;border-radius:8px;border:none;background:#52B788;color:#fff;font-size:14px;font-weight:600;cursor:pointer;">Enter</button>
+    <p id="auth-err" style="color:#ef4444;font-size:12px;margin-top:12px;display:none;">パスワードが違います</p>
+  </div>
+</div>
+<script>
+async function sha256(m){const e=new TextEncoder().encode(m);const h=await crypto.subtle.digest('SHA-256',e);return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('');}
+async function authCheck(){const pw=document.getElementById('auth-pw').value;const hash=await sha256(pw);if(hash==='a2c87c510e24126cd1e75e29bac02e3eb051fea2e3afb0ba39498eab8bc2ef86'){document.getElementById('auth-gate').style.display='none';sessionStorage.setItem('bp-auth','1');}else{document.getElementById('auth-err').style.display='block';document.getElementById('auth-pw').value='';}}
+if(sessionStorage.getItem('bp-auth')==='1'){document.addEventListener('DOMContentLoaded',()=>{document.getElementById('auth-gate').style.display='none';});}
+</script>
+
+<!-- STICKY HEADER -->
+<header id="site-header" role="banner">
+  <div class="nav-brand">AIパク × バイオリプロ</div>
+  <nav aria-label="セクションナビ">
+    <ul class="nav-links" role="list">
+      <li><a href="#hero">概要</a></li>
+      <li><a href="#act1">Act 1 N1分析</a></li>
+      <li><a href="#act2">Act 2 コンセプト</a></li>
+      <li><a href="#act3">Act 3 CR</a></li>
+      <li><a href="#epilogue">エピローグ</a></li>
+    </ul>
+  </nav>
+  <button class="nav-theme" onclick="toggleTheme()" aria-label="テーマ切替">ライト/ダーク</button>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">AIパク 広告戦略ポートフォリオ — 2026-04-09</p>
+  <h1 class="hero-title">毛蜜サロン<br>バイオリプロ</h1>
+  <p class="hero-tagline">「飲まない。塗らない。生える。」</p>
+
+  <div class="belief-shift" aria-label="beliefShiftカード">
+    <div class="bs-before">
+      <div class="bs-label">AI広告について — BEFORE</div>
+      「AI広告 = テンプレートの量産でしょ」
+    </div>
+    <div class="bs-arrow" aria-hidden="true">→</div>
+    <div class="bs-after">
+      <div class="bs-label">このポートフォリオを見た後 — AFTER</div>
+      N1の一日の生活動線まで解析し、4層×仮説×フック角度で設計された戦略的クリエイティブ
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">🖼</div>
+      <div class="stat-num">24</div>
+      <div class="stat-label">バナー枚数</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-num">4</div>
+      <div class="stat-label">ターゲット層</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">💡</div>
+      <div class="stat-num">12</div>
+      <div class="stat-label">フックベクター</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📄</div>
+      <div class="stat-num">8</div>
+      <div class="stat-label">記事LPセクション</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⏱</div>
+      <div class="stat-num">4h</div>
+      <div class="stat-label">全工程所要時間</div>
+    </div>
+  </div>
+
+  <div class="effort-card">
+    <span style="font-size:24px">⚡</span>
+    <div>
+      人間マーケターなら <strong>リサーチ2日 + 戦略設計2日 + バナー制作5日 + 記事LP3日 = 約12日</strong> → AIパクは <strong>約4時間で全フェーズ完遂</strong>（N1分析 → コンセプト設計 → 24枚バナー生成 → 記事LP生成）
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ACT 1 ==================== -->
+<section id="act1" class="section">
+  <div class="section-header">
+    <span class="act-badge">ACT 1</span>
+    <h2 class="section-title">N1分析 — 誰の、何の痛みか</h2>
+  </div>
+  <p class="section-desc">
+    AIパクがLP・口コミ51件・市場データから抽出した「一人の人間」の実態。<span class="fact-tag">実データ</span>は直接引用。<span class="infer-tag">AI推論</span>はAIの分析テキスト。
+  </p>
+
+  <!-- ペルソナ -->
+  <div class="n1-grid" style="margin-top:24px">
+    <div class="n1-persona-card">
+      <div style="display:flex;align-items:start;gap:20px;flex-wrap:wrap">
+        <div style="flex:1;min-width:200px">
+          <div class="n1-persona-name">佐藤健一 <span class="fact-tag">実データ</span></div>
+          <div class="n1-persona-sub">38歳 / 都内IT企業 営業マネージャー / 年収650万円</div>
+          <div class="n1-persona-detail">
+            妻（35歳）と小学1年の息子。前頭部M字後退が1年で悪化。髪型で隠せなくなってきた。<br>
+            月の自由裁量3万円程度。息子に「パパの頭、光ってない？」と言われた。
+          </div>
+          <div class="pain-level">
+            <span style="font-size:12px;color:var(--text2)">痛みLv.</span>
+            <div class="pain-dots">
+              <div class="pain-dot filled"></div><div class="pain-dot filled"></div><div class="pain-dot filled"></div>
+              <div class="pain-dot filled"></div><div class="pain-dot filled"></div><div class="pain-dot filled"></div>
+              <div class="pain-dot filled"></div><div class="pain-dot"></div><div class="pain-dot"></div><div class="pain-dot"></div>
+            </div>
+            <span style="font-size:12px;font-weight:700;color:#f87171">7/10</span>
+          </div>
+        </div>
+        <div style="flex:1;min-width:200px;background:var(--bg3);border-radius:8px;padding:16px">
+          <div style="font-size:11px;font-weight:700;color:var(--text2);letter-spacing:0.08em;margin-bottom:10px">ROOT DESIRE <span class="fact-tag">実データ</span></div>
+          <div style="font-size:14px;font-weight:600;line-height:1.6">"副作用なく、誰にもバレずに、自然に髪を取り戻したい。そして薄毛のことを忘れて生きたい"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 生活シーン -->
+  <div style="margin-bottom:16px">
+    <div style="font-size:12px;font-weight:700;color:var(--text2);letter-spacing:0.08em;margin-bottom:12px;text-transform:uppercase">N1の一日 — 接触タイミング <span class="fact-tag">実データ</span></div>
+    <div class="life-scene-list">
+      <div class="life-scene">
+        <div class="life-scene-time">朝 7:00<br>洗面所</div>
+        <div>
+          <div class="life-scene-text">鏡の前で生え際を確認。M字の後退がまた進んだ気がする。ヘアセットに以前の倍の時間をかける。</div>
+          <div class="life-scene-voice">「今日も隠し切れるかな。同僚に気づかれてないよな」</div>
+        </div>
+      </div>
+      <div class="life-scene">
+        <div class="life-scene-time">昼 12:30<br>オフィス</div>
+        <div>
+          <div class="life-scene-text">会議室の窓に映った自分の頭頂部が薄い。後輩が何気なく上を見た気がして冷や汗。</div>
+          <div class="life-scene-voice">「バレてる…？ いや考えすぎだ。でも気になる」</div>
+        </div>
+      </div>
+      <div class="life-scene">
+        <div class="life-scene-time">夜 21:30<br>風呂</div>
+        <div>
+          <div class="life-scene-text">シャンプー後の排水溝に抜け毛が20本以上。ゾッとして数え始める。</div>
+          <div class="life-scene-voice">「こんなに抜けて大丈夫か？ でもフィナステリドの副作用は嫌だ…」</div>
+        </div>
+      </div>
+      <div class="life-scene">
+        <div class="life-scene-time">夜 23:00<br>ベッド</div>
+        <div>
+          <div class="life-scene-text">スマホでAGAクリニックを比較。副作用「性欲減退2-3%」を読んで手が止まる。画面を閉じる。</div>
+          <div class="life-scene-voice">「薬は怖い。でも何もしなかったらどんどん進む。どうすれば…」→翌日またループ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 層スコアリング -->
+  <div style="font-size:12px;font-weight:700;color:var(--text2);letter-spacing:0.08em;margin-bottom:12px;text-transform:uppercase">
+    N1スコアリング（人数×確率×額×脳内競合の少なさ） <span class="infer-tag">AI推論</span>
+  </div>
+  <div class="n1-grid">
+    <div class="layer-score-card selected">
+      <div class="layer-score-name">準顕在層 <span class="selected-badge">PRIMARY N1</span></div>
+      <div class="layer-score-num">3,584</div>
+      <div class="layer-score-why">最大スイートスポット。副作用で足踏み中。バイオリプロの4大訴求が完全にハマる。脳内競合少</div>
+    </div>
+    <div class="layer-score-card">
+      <div class="layer-score-name">潜在層</div>
+      <div class="layer-score-num">2,700</div>
+      <div class="layer-score-why">人数最大。楽観バイアスで確率低い。0円体験のハードルの低さがフック</div>
+    </div>
+    <div class="layer-score-card">
+      <div class="layer-score-name">顕在層</div>
+      <div class="layer-score-num">2,160</div>
+      <div class="layer-score-why">確率は高いが人数が少ない。既にAGA治療中で副作用に悩む層。CV単価優秀</div>
+    </div>
+    <div class="layer-score-card">
+      <div class="layer-score-name">超潜在層</div>
+      <div class="layer-score-num">1,500</div>
+      <div class="layer-score-why">リーチ広いがCV確率極めて低い。CPA15,000円目標との整合性が低い</div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--text2);margin-top:8px">データ信頼度: 0.55（DPro非掲載のため競合広告データなし。LP一次情報+口コミ51件+市場リサーチに基づく推論） <span class="infer-tag">AI推論</span></p>
+</section>
+
+<!-- ACT DIVIDER 1→2 -->
+<div class="act-divider">
+  <div class="act-divider-inner">
+    <div class="act-divider-arrow">→</div>
+    <div class="act-divider-text">
+      <strong>N1の信念構造が見えた。</strong> 「薬が怖い→でも何もできない」という無限ループを抱える38歳。<br>
+      ではこの信念を動かすコンセプトは何か？
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ACT 2 ==================== -->
+<section id="act2" class="section">
+  <div class="section-header">
+    <span class="act-badge">ACT 2</span>
+    <h2 class="section-title">コンセプト設計 — 信念を動かす一言</h2>
+  </div>
+
+  <!-- コンセプト -->
+  <div style="background:var(--bg2);border:1px solid rgba(82,183,136,0.4);border-radius:14px;padding:28px;margin-bottom:24px;text-align:center">
+    <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--green);margin-bottom:8px;text-transform:uppercase">採用コンセプト <span class="fact-tag">実データ</span></div>
+    <div style="font-size:36px;font-weight:800;letter-spacing:-0.02em;margin-bottom:8px">薬なし発毛</div>
+    <div style="font-size:18px;color:var(--green);font-weight:600;margin-bottom:16px">「飲まない。塗らない。生える。」</div>
+    <div style="display:inline-block;background:var(--bg3);border-radius:8px;padding:12px 24px;font-size:13px">
+      <span style="color:var(--text2)">コンセプトレベル: </span><strong>Lv.2（カテゴリ信念）</strong>
+      — 「AGA薬しかない」というカテゴリ認識を書き換える
+    </div>
+  </div>
+
+  <!-- beliefShift -->
+  <div class="belief-shift" style="margin-bottom:24px">
+    <div class="bs-before">
+      <div class="bs-label">N1の Before <span class="fact-tag">実データ</span></div>
+      薄毛対策は薬（フィナステリド/ミノキシジル）しかない。でも副作用が怖くて踏み出せない
+    </div>
+    <div class="bs-arrow">→</div>
+    <div class="bs-after">
+      <div class="bs-label">目標とする After <span class="infer-tag">AI推論</span></div>
+      ヒト幹細胞×プラズマレーザーで、飲まない・塗らない・副作用なしの発毛がある。まず0円で試してみよう
+    </div>
+  </div>
+
+  <!-- 論証フロー -->
+  <div style="font-size:12px;font-weight:700;color:var(--text2);letter-spacing:0.08em;margin-bottom:12px;text-transform:uppercase">論証フロー <span class="infer-tag">AI推論</span></div>
+  <div class="concept-flow" style="margin-bottom:28px">
+    <div class="concept-step">
+      <div class="concept-step-num">1</div>
+      <div class="concept-step-content">
+        <div class="concept-step-title">仮想敵の設定</div>
+        <div class="concept-step-body">「薄毛対策=薬」という固定観念。フィナステリド/ミノキシジルが唯一の選択肢だという常識を仮想敵に置く</div>
+      </div>
+    </div>
+    <div class="concept-step">
+      <div class="concept-step-num">2</div>
+      <div class="concept-step-content">
+        <div class="concept-step-title">新基準の提示（パラダイムシフト）</div>
+        <div class="concept-step-body">ヒト幹細胞の成長因子（VEGF, KGF, IGF-1）＋高浸透プラズマレーザーという「第3の選択肢」を提示</div>
+      </div>
+    </div>
+    <div class="concept-step">
+      <div class="concept-step-num">3</div>
+      <div class="concept-step-content">
+        <div class="concept-step-title">証明</div>
+        <div class="concept-step-body">TV「名医のチョイス」で紹介 ＋ 口コミ4.2/5.0（51件）。「無理な勧誘なし」「丁寧な説明」が副作用恐怖を持つN1の最大不安を解消</div>
+      </div>
+    </div>
+    <div class="concept-step">
+      <div class="concept-step-num">4</div>
+      <div class="concept-step-content">
+        <div class="concept-step-title">行動ハードル最小化</div>
+        <div class="concept-step-body">10名限定0円体験（カウンセリング+施術付き）で「薬なし発毛」を体験させる。判断はその後でいい</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4層コンセプト -->
+  <div style="font-size:12px;font-weight:700;color:var(--text2);letter-spacing:0.08em;margin-bottom:12px;text-transform:uppercase">4層別コンセプト <span class="fact-tag">実データ</span></div>
+  <div class="hypothesis-grid" style="margin-bottom:28px">
+    <div class="hypothesis-card primary">
+      <div class="hyp-layer">準顕在層 ★PRIMARY</div>
+      <div class="hyp-concept">薬なし発毛</div>
+      <div class="hyp-copy-a">飲まない。塗らない。生える。</div>
+      <div class="hyp-copy-b">薬に頼らず、髪が戻る</div>
+    </div>
+    <div class="hypothesis-card">
+      <div class="hyp-layer">顕在層</div>
+      <div class="hyp-concept">発毛サロン乗換</div>
+      <div class="hyp-copy-a">薬、もうやめていい</div>
+      <div class="hyp-copy-b">副作用のない発毛へ</div>
+    </div>
+    <div class="hypothesis-card">
+      <div class="hyp-layer">潜在層</div>
+      <div class="hyp-concept">0円で確かめる</div>
+      <div class="hyp-copy-a">0円で、頭皮の真実を知る</div>
+      <div class="hyp-copy-b">気になった今が、最善のタイミング</div>
+    </div>
+    <div class="hypothesis-card">
+      <div class="hyp-layer">超潜在層</div>
+      <div class="hyp-concept">髪の未来予測</div>
+      <div class="hyp-copy-a">父の髪は、あなたの未来</div>
+      <div class="hyp-copy-b">5年後の頭皮、0円で診断</div>
+    </div>
+  </div>
+
+  <!-- フックベクター -->
+  <div style="font-size:12px;font-weight:700;color:var(--text2);letter-spacing:0.08em;margin-bottom:12px;text-transform:uppercase">フックベクター 12本 <span class="fact-tag">実データ</span></div>
+  <div class="hook-grid">
+    <div class="hook-card"><div class="hook-angle">副作用恐怖</div><div class="hook-text">フィナステリドの副作用、知っていますか？</div><div class="hook-layer">準顕在層</div></div>
+    <div class="hook-card"><div class="hook-angle">常識否定</div><div class="hook-text">薄毛対策に薬はいらない</div><div class="hook-layer">準顕在層</div></div>
+    <div class="hook-card"><div class="hook-angle">速度訴求</div><div class="hook-text">最短1ヶ月で効果を実感した方法</div><div class="hook-layer">準顕在層</div></div>
+    <div class="hook-card"><div class="hook-angle">解放</div><div class="hook-text">薬を飲み続ける人生、やめました</div><div class="hook-layer">顕在層</div></div>
+    <div class="hook-card"><div class="hook-angle">新技術</div><div class="hook-text">名医が選んだヒト幹細胞発毛</div><div class="hook-layer">準顕在層</div></div>
+    <div class="hook-card"><div class="hook-angle">卒業</div><div class="hook-text">発毛サロンを卒業できるって知ってた？</div><div class="hook-layer">準顕在層</div></div>
+    <div class="hook-card"><div class="hook-angle">無料体験</div><div class="hook-text">0円で最新発毛を体験できる裏ワザ</div><div class="hook-layer">潜在層</div></div>
+    <div class="hook-card"><div class="hook-angle">気づきフック</div><div class="hook-text">シャワーの排水溝、最近見てますか？</div><div class="hook-layer">潜在層</div></div>
+    <div class="hook-card"><div class="hook-angle">遺伝フック</div><div class="hook-text">お父さんの髪、気になったことありますか？</div><div class="hook-layer">超潜在層</div></div>
+    <div class="hook-card"><div class="hook-angle">時間軸恐怖</div><div class="hook-text">薄毛は1年ごとに選択肢が減る</div><div class="hook-layer">潜在層</div></div>
+    <div class="hook-card"><div class="hook-angle">第3の選択</div><div class="hook-text">飲む・塗るに続く、第3の薄毛対策</div><div class="hook-layer">準顕在層</div></div>
+    <div class="hook-card"><div class="hook-angle">数値インパクト</div><div class="hook-text">体験者の声 4.2/5.0（51件）の理由</div><div class="hook-layer">準顕在層</div></div>
+  </div>
+</section>
+
+<!-- ACT DIVIDER 2→3 -->
+<div class="act-divider">
+  <div class="act-divider-inner">
+    <div class="act-divider-arrow">→</div>
+    <div class="act-divider-text">
+      <strong>コンセプトが決まった。</strong> これが実際の広告になるとどう見えるか？<br>
+      24枚のバナーと記事LPで、「薬なし発毛」の世界観を体験する。
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ACT 3 ==================== -->
+<section id="act3" class="section">
+  <div class="section-header">
+    <span class="act-badge">ACT 3</span>
+    <h2 class="section-title">クリエイティブ — 戦略を広告に翻訳する</h2>
+  </div>
+
+  <!-- CR TYPE TABS -->
+  <div class="cr-tabs" role="tablist" aria-label="CR種別">
+    <button class="cr-tab" role="tab" aria-selected="true" aria-controls="panel-banner" id="tab-banner" onclick="selectCRTab('banner')">バナー（24枚）</button>
+    <button class="cr-tab" role="tab" aria-selected="false" aria-controls="panel-video" id="tab-video" onclick="selectCRTab('video')">動画広告</button>
+    <button class="cr-tab" role="tab" aria-selected="false" aria-controls="panel-lp" id="tab-lp" onclick="selectCRTab('lp')">記事LP</button>
+  </div>
+
+  <!-- BANNER PANEL -->
+  <div id="panel-banner" class="cr-panel active" role="tabpanel" aria-labelledby="tab-banner">
+
+    <!-- 層タブ -->
+    <div class="layer-tabs" role="tablist" aria-label="ターゲット層">
+      <button class="layer-tab" role="tab" aria-selected="true" onclick="selectLayer('準顕在層')">準顕在層</button>
+      <button class="layer-tab" role="tab" aria-selected="false" onclick="selectLayer('顕在層')">顕在層</button>
+      <button class="layer-tab" role="tab" aria-selected="false" onclick="selectLayer('潜在層')">潜在層</button>
+      <button class="layer-tab" role="tab" aria-selected="false" onclick="selectLayer('超潜在層')">超潜在層</button>
+    </div>
+
+    <!-- 層の説明 -->
+    <div class="layer-desc" id="layer-desc"></div>
+
+    <!-- サムネイルグリッド -->
+    <div class="banner-grid" id="banner-grid"></div>
+
+    <!-- モックアップ + テキストブロック -->
+    <div class="mockup-section">
+      <div class="mock-container">
+        <div class="mock-label">Instagram Feed 再現</div>
+        <div class="mock-instagram" id="mock-ig">
+          <div class="mock-ig-header">
+            <div class="mock-ig-avatar"></div>
+            <div>
+              <div class="mock-ig-name">毛蜜サロン バイオリプロ</div>
+              <div class="mock-ig-ad-badge">広告 · 詳しくはこちら</div>
+            </div>
+          </div>
+          <div class="mock-ig-image">
+            <img id="mock-ig-img" src="" alt="選択されたバナー"
+              onerror="this.outerHTML='<div style=\'background:#f0f0f0;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;border-radius:0;color:#999;font-size:14px;\'>画像準備中</div>'">
+          </div>
+          <div class="mock-ig-actions">
+            <span class="mock-ig-action">♡</span>
+            <span class="mock-ig-action">💬</span>
+            <span class="mock-ig-action">➤</span>
+            <span class="mock-ig-save">🔖</span>
+          </div>
+          <div class="mock-ig-likes">いいね！ 247件</div>
+          <div class="mock-ig-caption"><strong>biorepro_official</strong> <span id="mock-ig-caption-text"></span></div>
+        </div>
+      </div>
+
+      <div class="mock-container">
+        <div class="mock-label">Meta Feed (Facebook) 再現</div>
+        <div class="mock-facebook" id="mock-fb">
+          <div class="mock-fb-header">
+            <div class="mock-fb-avatar"></div>
+            <div class="mock-fb-meta">
+              <div class="mock-fb-name">毛蜜サロン バイオリプロ</div>
+              <div class="mock-fb-sponsored">スポンサー済み · <span>🌐</span></div>
+            </div>
+          </div>
+          <div class="mock-fb-primary-text" id="mock-fb-primary"></div>
+          <div class="mock-fb-image">
+            <img id="mock-fb-img" src="" alt="選択されたバナー"
+              onerror="this.outerHTML='<div style=\'background:#f0f0f0;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;\'>画像準備中</div>'">
+          </div>
+          <div class="mock-fb-footer">
+            <div class="mock-fb-headline">
+              <div class="mock-fb-headline-text" id="mock-fb-headline"></div>
+              <div class="mock-fb-sub">biorepro.jp</div>
+            </div>
+            <button class="mock-fb-cta">詳しくはこちら</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 広告テキストブロック -->
+    <div class="ad-text-block" style="margin-bottom:24px">
+      <div class="ad-text-title">広告テキスト（選択中のバナー）</div>
+      <div class="ad-text-row">
+        <div class="ad-text-label">ヘッドライン（フック）</div>
+        <div class="ad-text-value ad-text-primary" id="txt-hook"></div>
+      </div>
+      <div class="ad-text-row">
+        <div class="ad-text-label">コンセプト</div>
+        <div class="ad-text-value" id="txt-concept"></div>
+      </div>
+      <div class="ad-text-row">
+        <div class="ad-text-label">仮説</div>
+        <div class="ad-text-value" id="txt-hypothesis"></div>
+      </div>
+      <div class="ad-text-row">
+        <div class="ad-text-label">プライマリテキスト（本文）</div>
+        <div class="ad-text-value" id="txt-primary"></div>
+      </div>
+      <div class="ad-text-row">
+        <div class="ad-text-label">CTAコピー</div>
+        <div class="ad-text-value" style="color:var(--green);font-weight:700">飲まない。塗らない。生える。</div>
+      </div>
+    </div>
+
+    <!-- 戦略コンテキストカード -->
+    <div class="context-card">
+      <div class="context-card-title">戦略コンテキスト <span class="fact-tag">実データ</span></div>
+      <table class="context-table">
+        <tbody>
+          <tr><td>ターゲット層</td><td id="ctx-layer">—</td></tr>
+          <tr><td>コンセプト</td><td id="ctx-concept">—</td></tr>
+          <tr><td>フック角度</td><td id="ctx-hook">—</td></tr>
+          <tr><td>仮説</td><td id="ctx-hypothesis">—</td></tr>
+          <tr><td>アスペクト比</td><td>4:5（1080×1350px）</td></tr>
+          <tr><td>targetCPA</td><td>¥15,000（無料カウンセリング予約）</td></tr>
+          <tr><td>生成モデル</td><td>gemini-3-pro-image-preview</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- VIDEO PANEL -->
+  <div id="panel-video" class="cr-panel" role="tabpanel" aria-labelledby="tab-video">
+    <div class="coming-soon">
+      <div class="coming-soon-icon">🎬</div>
+      <div class="coming-soon-title">Coming Soon — 動画広告は今後生成予定です</div>
+      <div class="coming-soon-desc">
+        動画台本・EPS設計は strategy.json の formatStrategy.shortAd に記録済み。<br>
+        フック設計: 「問いかけ型」「体験者ストーリー型」「常識否定型」30秒3パターン予定。
+      </div>
+    </div>
+  </div>
+
+  <!-- LP PANEL -->
+  <div id="panel-lp" class="cr-panel" role="tabpanel" aria-labelledby="tab-lp">
+
+    <!-- FVプレビュー -->
+    <div class="fv-preview-block">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--text2);letter-spacing:0.08em;margin-bottom:10px;text-transform:uppercase">FVプレビュー</div>
+        <div class="fv-phone-frame">
+          <div class="fv-phone-notch"></div>
+          <div class="fv-phone-screen">
+            <img src="assets/fv_main.png" alt="記事LP FVビジュアル"
+              onerror="this.outerHTML='<div style=\'background:#f0f0f0;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px;padding:8px;text-align:center;\'>FV画像準備中</div>'">
+          </div>
+        </div>
+        <a href="../../article-lp/output/biorepro/index.html" target="_blank" class="fv-phone-link">→ 記事LPを開く</a>
+      </div>
+
+      <div class="fv-info">
+        <div style="font-size:11px;font-weight:700;color:var(--text2);letter-spacing:0.08em;margin-bottom:10px;text-transform:uppercase">FVコピー（採用案A） <span class="fact-tag">実データ</span></div>
+        <div style="background:var(--bg2);border-radius:10px;padding:16px;margin-bottom:12px">
+          <div style="font-size:22px;font-weight:800;margin-bottom:6px">薄毛対策に薬はいらない</div>
+          <div style="font-size:14px;color:var(--green);font-weight:600;margin-bottom:8px">飲まない。塗らない。生える。</div>
+          <div style="font-size:12px;color:var(--text2)">badge: 名医のチョイスで紹介</div>
+        </div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.6">
+          <span class="infer-tag">AI推論</span> 停止設計: 「え、薬なしで生えるの？」という0-5秒での好奇心→0円体験への自然な流れ
+        </div>
+      </div>
+    </div>
+
+    <!-- 論証構造 -->
+    <div style="font-size:12px;font-weight:700;color:var(--text2);letter-spacing:0.08em;margin-bottom:12px;text-transform:uppercase">8セクション論証構造 <span class="infer-tag">AI推論</span></div>
+    <div class="lp-section-grid" style="margin-bottom:20px">
+      <div class="lp-section-card"><div class="lp-sec-num">FV</div><div class="lp-sec-name">ファーストビュー</div><div class="lp-sec-emotion">停止・好奇心</div></div>
+      <div class="lp-section-card"><div class="lp-sec-num">S1</div><div class="lp-sec-name">共感: 副作用ループの地獄</div><div class="lp-sec-emotion">↓↓ 自分ごと化</div></div>
+      <div class="lp-section-card"><div class="lp-sec-num">S2</div><div class="lp-sec-name">仮想敵: 「薬しかない」は本当か？</div><div class="lp-sec-emotion">↓ 常識を疑わせる</div></div>
+      <div class="lp-section-card"><div class="lp-sec-num">S3</div><div class="lp-sec-name">パラダイムシフト: 第3の選択肢</div><div class="lp-sec-emotion">↑↑ 希望の提示</div></div>
+      <div class="lp-section-card"><div class="lp-sec-num">S4</div><div class="lp-sec-name">証明: なぜ薬なしで発毛できるのか</div><div class="lp-sec-emotion">→ 科学的納得</div></div>
+      <div class="lp-section-card"><div class="lp-sec-num">S5</div><div class="lp-sec-name">社会的証明: 口コミ4.2/5.0</div><div class="lp-sec-emotion">↑ 安心感</div></div>
+      <div class="lp-section-card"><div class="lp-sec-num">S6</div><div class="lp-sec-name">差別化: AGAクリニック比較</div><div class="lp-sec-emotion">→ 論理的優位</div></div>
+      <div class="lp-section-card"><div class="lp-sec-num">S7</div><div class="lp-sec-name">理想の未来: 薄毛を忘れた日常</div><div class="lp-sec-emotion">↑↑ 感情ピーク</div></div>
+    </div>
+
+    <!-- 感情曲線 -->
+    <div class="emotion-arc">
+      <div class="emotion-arc-title">感情曲線 — 5分読了設計 <span class="infer-tag">AI推論</span></div>
+      <div class="arc-flow">
+        <div class="arc-point"><div class="arc-sec">FV</div><div class="arc-em">😮</div></div>
+        <div class="arc-arrow">→</div>
+        <div class="arc-point"><div class="arc-sec">S1</div><div class="arc-em">😔</div></div>
+        <div class="arc-arrow">→</div>
+        <div class="arc-point"><div class="arc-sec">S2</div><div class="arc-em">🤔</div></div>
+        <div class="arc-arrow">→</div>
+        <div class="arc-point"><div class="arc-sec">S3</div><div class="arc-em">✨</div></div>
+        <div class="arc-arrow">→</div>
+        <div class="arc-point"><div class="arc-sec">S4</div><div class="arc-em">🔬</div></div>
+        <div class="arc-arrow">→</div>
+        <div class="arc-point"><div class="arc-sec">S5</div><div class="arc-em">😌</div></div>
+        <div class="arc-arrow">→</div>
+        <div class="arc-point"><div class="arc-sec">S6</div><div class="arc-em">📊</div></div>
+        <div class="arc-arrow">→</div>
+        <div class="arc-point"><div class="arc-sec">S7</div><div class="arc-em">🌟</div></div>
+        <div class="arc-arrow">→</div>
+        <div class="arc-point"><div class="arc-sec">CTA</div><div class="arc-em">✅</div></div>
+      </div>
+    </div>
+
+    <!-- 戦略コンテキスト -->
+    <div class="context-card">
+      <div class="context-card-title">記事LP 戦略コンテキスト <span class="fact-tag">実データ</span></div>
+      <table class="context-table">
+        <tbody>
+          <tr><td>N1</td><td>佐藤健一 / 38歳 / 準顕在層</td></tr>
+          <tr><td>コンセプト</td><td>薬なし発毛（Lv.2 カテゴリ信念）</td></tr>
+          <tr><td>tagline</td><td>飲まない。塗らない。生える。</td></tr>
+          <tr><td>読了設計</td><td>5分（FV→CTA 全8セクション）</td></tr>
+          <tr><td>仮想敵</td><td>「薄毛対策=AGA薬（フィナステリド/ミノキシジル）しかない」という固定観念</td></tr>
+          <tr><td>検証シナリオ</td><td>win: Lv.2コンセプト準顕在層に有効確認 / lose: 具体メカニズム説明強化か顕在層シフト</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ACT DIVIDER 3→EPILOGUE -->
+<div class="act-divider">
+  <div class="act-divider-inner">
+    <div class="act-divider-arrow">→</div>
+    <div class="act-divider-text">
+      <strong>全CRの背景にある、一人の人間の物語。</strong><br>
+      佐藤健一の「夜23時のループ」を動かすために、なぜこの設計が必要だったのか。
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EPILOGUE ==================== -->
+<section id="epilogue" class="section">
+  <div class="section-header">
+    <span class="act-badge">EPILOGUE</span>
+    <h2 class="section-title">ファクトハイライト — N1レポートより</h2>
+  </div>
+
+  <div class="n1-report-grid">
+    <div class="n1-report-card">
+      <div class="n1-report-card-title">商品強み <span class="fact-tag">実データ</span></div>
+      <ul>
+        <li>薬の副作用なし。飲み薬・塗り薬を一切使わない</li>
+        <li>最短1ヶ月で効果確認</li>
+        <li>卒業できる。一生飲み続けない</li>
+        <li>ヒト幹細胞エッセンス（VEGF, KGF, IGF-1）</li>
+        <li>TV「名医のチョイス」で紹介</li>
+        <li>10名限定0円の無料体験</li>
+      </ul>
+    </div>
+    <div class="n1-report-card">
+      <div class="n1-report-card-title">口コミインサイト（51件/4.2） <span class="fact-tag">実データ</span></div>
+      <ul>
+        <li>「無理な勧誘なし」が最大の安心材料</li>
+        <li>「丁寧なカウンセリング」の評価多数</li>
+        <li>発毛サロン最大の不安（高額プレッシャー）を解消している</li>
+      </ul>
+    </div>
+    <div class="n1-report-card">
+      <div class="n1-report-card-title">brandGuard NG表現（抜粋） <span class="fact-tag">実データ</span></div>
+      <div class="ng-grid">
+        <span class="ng-word">必ず生える</span>
+        <span class="ng-word">100%効果</span>
+        <span class="ng-word">治る/治療</span>
+        <span class="ng-word">ハゲ</span>
+        <span class="ng-word">手遅れ</span>
+        <span class="ng-word">恥ずかしい</span>
+        <span class="ng-word">フィナステリドは危険</span>
+        <span class="ng-word">AGAクリニックは無駄</span>
+        <span class="ng-word">永久発毛</span>
+        <span class="ng-word">No.1</span>
+      </div>
+    </div>
+    <div class="n1-report-card">
+      <div class="n1-report-card-title">データ信頼性メモ <span class="infer-tag">AI推論</span></div>
+      <ul>
+        <li>信頼度 0.55 — DPro非掲載のため競合広告データなし</li>
+        <li>一次データ: LP14要素分解 + 口コミ51件 + WebSearch市場データ</li>
+        <li>配信後の実績データで戦略を大幅更新予定</li>
+        <li>CPA¥15,000目標はLP公式から逆算した推論値</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Next Steps -->
+  <div style="font-size:12px;font-weight:700;color:var(--text2);letter-spacing:0.08em;margin-bottom:16px;text-transform:uppercase">Next Steps</div>
+  <div class="next-steps">
+    <div class="next-step-card">
+      <div class="next-step-num">ACTION 01</div>
+      <div class="next-step-title">この戦略について相談する</div>
+      <div class="next-step-desc">バイオリプロへの出稿・ABテスト設計・KPI設定について、AIパクチームに相談する</div>
+    </div>
+    <div class="next-step-card">
+      <div class="next-step-num">ACTION 02</div>
+      <div class="next-step-title">別の商材で試す</div>
+      <div class="next-step-desc">N1分析→コンセプト→CR生成の全フェーズをAIパクが自走。まず商品URLを渡すだけ</div>
+    </div>
+    <div class="next-step-card">
+      <div class="next-step-num">ACTION 03</div>
+      <div class="next-step-title">ABテスト結果を見る</div>
+      <div class="next-step-desc">24枚のバナー配信後、CTR/CPA実績データをRAGに蓄積し、次の仮説を自動生成する</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="legend">
+    <span><span class="fact-tag">実データ</span> strategy.json / spec JSON / 口コミ等からの直接引用</span>
+    <span><span class="infer-tag">AI推論</span> AIパクの分析・推論テキスト</span>
+  </div>
+  Portfolio v1.0 / 2026-04-09 | 毛蜜サロン バイオリプロ | AIパク 広告戦略ポートフォリオ
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" onclick="closeLightbox()">
+  <button id="lightbox-close" onclick="closeLightbox()" aria-label="閉じる">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+  <div id="lightbox-caption"></div>
+</div>
+
+<script>
+// ============================================================
+// データ定義
+// ============================================================
+const BANNERS = [
+  { index:1, layer:'準顕在層', hook:'常識否定', hookText:'薄毛対策に薬はいらない', concept:'薬なし発毛', hypothesis:'「薄毛対策に薬はいらない」という常識否定で、薬の副作用に怯える準顕在層の認知を揺さぶる', file:'banner_01_常識否定.png' },
+  { index:2, layer:'準顕在層', hook:'副作用恐怖', hookText:'その薬、一生飲み続けますか？', concept:'薬なし発毛', hypothesis:'フィナステリドの副作用を問いかけることで、薬の不安を抱える準顕在層の感情を直撃する', file:'banner_02_副作用恐怖.png' },
+  { index:3, layer:'準顕在層', hook:'新技術', hookText:'名医が選んだ、ヒト幹細胞発毛', concept:'薬なし発毛', hypothesis:'「名医が選んだヒト幹細胞発毛」の権威性と技術の新しさで、科学的根拠を求める準顕在層に刺す', file:'banner_03_新技術.png' },
+  { index:4, layer:'準顕在層', hook:'卒業', hookText:'発毛は、卒業できる。', concept:'薬なし発毛', hypothesis:'「発毛サロンを卒業できる」という意外性で、一生通い続ける不安を抱える準顕在層の認知を変える', file:'banner_04_卒業.png' },
+  { index:5, layer:'準顕在層', hook:'速度訴求', hookText:'最短1ヶ月で効果確認', concept:'薬なし発毛', hypothesis:'「最短1ヶ月」の速度感で、長期間の治療に疲れた準顕在層の行動を加速させる', file:'banner_05_速度訴求.png' },
+  { index:6, layer:'準顕在層', hook:'数値インパクト', hookText:'体験者の声 4.2/5.0（51件）の理由', concept:'薬なし発毛', hypothesis:'口コミ4.2の具体的数値で、サロン選びに慎重な準顕在層の信頼を獲得する', file:'banner_06_数値インパクト.png' },
+  { index:7, layer:'顕在層', hook:'解放_体験談', hookText:'薬を飲み続ける人生、やめました', concept:'発毛サロン乗換', hypothesis:'一人称の体験談フォーマットで、AGA治療中の顕在層の「やめたい」感情に共鳴させる', file:'banner_07_解放_体験談.png' },
+  { index:8, layer:'顕在層', hook:'解放_比較', hookText:'薬 vs ヒト幹細胞', concept:'発毛サロン乗換', hypothesis:'薬の副作用リスク vs ヒト幹細胞の安全性を視覚的に対比。顕在層の乗換動機を強化する', file:'banner_08_解放_比較.png' },
+  { index:9, layer:'顕在層', hook:'解放_数値', hookText:'3年間の薬代 vs 0円体験', concept:'発毛サロン乗換', hypothesis:'「3年間の薬代 vs サロン体験0円」の数値コントラストで、顕在層のスイッチングコストを可視化する', file:'banner_09_解放_数値.png' },
+  { index:10, layer:'顕在層', hook:'副作用解放_実感', hookText:'薬、もうやめていい', concept:'発毛サロン乗換', hypothesis:'「もうやめていい」の許可型コピーで、薬を辞めたくても辞められない顕在層の背中を押す', file:'banner_10_副作用解放_実感.png' },
+  { index:11, layer:'顕在層', hook:'副作用解放_科学', hookText:'副作用のない発毛の科学', concept:'発毛サロン乗換', hypothesis:'ヒト幹細胞の科学的メカニズムを視覚化し、顕在層の「本当に効くのか？」という懐疑を解消する', file:'banner_11_副作用解放_科学.png' },
+  { index:12, layer:'顕在層', hook:'副作用解放_卒業', hookText:'副作用から卒業する', concept:'発毛サロン乗換', hypothesis:'「副作用から卒業」という前向きフレームで、薬の副作用に慣れてしまった顕在層に新鮮な選択肢を提示する', file:'banner_12_副作用解放_卒業.png' },
+  { index:13, layer:'潜在層', hook:'無料体験_好奇心', hookText:'0円で最新発毛を体験できる裏ワザ', concept:'0円で確かめる', hypothesis:'「裏ワザ」という好奇心フックで、まだ深刻でない潜在層のクリック衝動を刺激する', file:'banner_13_無料体験_好奇心.png' },
+  { index:14, layer:'潜在層', hook:'無料体験_限定', hookText:'10名限定 0円で頭皮チェック', concept:'0円で確かめる', hypothesis:'「10名限定」の希少性で、行動を先延ばしにする潜在層に今すぐ申し込む理由を作る', file:'banner_14_無料体験_限定.png' },
+  { index:15, layer:'潜在層', hook:'無料体験_診断', hookText:'無料で頭皮診断、してみませんか？', concept:'0円で確かめる', hypothesis:'「診断」という低コミットメントの入口で、まだ対策を考えていない潜在層の行動ハードルを最小化する', file:'banner_15_無料体験_診断.png' },
+  { index:16, layer:'潜在層', hook:'気づき_排水溝', hookText:'シャワーの排水溝、最近見てますか？', concept:'0円で確かめる', hypothesis:'排水溝の抜け毛という日常の気づきシーンで、潜在層の危機意識を自然に喚起する', file:'banner_16_気づき_排水溝.png' },
+  { index:17, layer:'潜在層', hook:'気づき_鏡', hookText:'鏡を見るたびに、気になる', concept:'0円で確かめる', hypothesis:'鏡の前の日常シーンで、薄毛が「自分ごと」になり始めた潜在層の共感を取る', file:'banner_17_気づき_鏡.png' },
+  { index:18, layer:'潜在層', hook:'気づき_彼女', hookText:'彼女に「ちょっと薄くない？」と言われた', concept:'0円で確かめる', hypothesis:'第三者からの指摘という社会的トリガーで、潜在層の「まだ大丈夫」楽観を崩す', file:'banner_18_気づき_彼女.png' },
+  { index:19, layer:'超潜在層', hook:'遺伝_父子', hookText:'お父さんの髪、気になったことありますか？', concept:'髪の未来予測', hypothesis:'父親の薄毛→自分の将来という遺伝恐怖で、まだ何も考えていない超潜在層に気づきを与える', file:'banner_19_遺伝_父子.png' },
+  { index:20, layer:'超潜在層', hook:'遺伝_確率', hookText:'薄毛の遺伝確率、知っていますか？', concept:'髪の未来予測', hypothesis:'遺伝確率という客観的数値で、超潜在層に「他人事ではない」と思わせる', file:'banner_20_遺伝_確率.png' },
+  { index:21, layer:'超潜在層', hook:'遺伝_結婚式', hookText:'結婚式の写真で気づいた', concept:'髪の未来予測', hypothesis:'結婚式の写真という特別なモーメントで、超潜在層の薄毛への気づきを自然に演出する', file:'banner_21_遺伝_結婚式.png' },
+  { index:22, layer:'超潜在層', hook:'未来診断_5年後', hookText:'5年後の頭皮、0円で診断', concept:'髪の未来予測', hypothesis:'「5年後の予測」という未来視点で、超潜在層の漠然とした不安を具体的行動に変換する', file:'banner_22_未来診断_5年後.png' },
+  { index:23, layer:'超潜在層', hook:'未来診断_チェック', hookText:'薄毛チェックリスト、試してみて', concept:'髪の未来予測', hypothesis:'チェックリストという参加型フォーマットで、超潜在層のエンゲージメントを高める', file:'banner_23_未来診断_チェック.png' },
+  { index:24, layer:'超潜在層', hook:'未来診断_同僚', hookText:'同僚に「最近髪薄くなった？」と言われたら', concept:'髪の未来予測', hypothesis:'職場での指摘という身近なシナリオで、超潜在層に「自分ごと」として薄毛リスクを認識させる', file:'banner_24_未来診断_同僚.png' },
+];
+
+const LAYER_DESC = {
+  '準顕在層': '薄毛の悩みを自覚し対策を探し始めているが、AGA治療薬の副作用が怖くて踏み出せない30-40代男性。N1スコア3,584（全層最高）。バイオリプロの「飲まない・塗らない」が直撃するスイートスポット。',
+  '顕在層': 'AGAクリニックで薬を飲んでいるが副作用に悩み、代替手段を積極的に探している30-50代男性。N1スコア2,160。確率は高いが人数が少ない。「乗換」コンセプトで攻める。',
+  '潜在層': 'シャワー時の抜け毛や鏡で薄くなった自分に気づき始めた30代男性。まだ深刻とは思っていない。N1スコア2,700。0円体験のハードルの低さがフック。',
+  '超潜在層': '薄毛について漠然とした不安はあるが対策を検索したことすらない20-30代男性。N1スコア1,500。遺伝・未来予測で「気づき」を与える。',
+};
+
+const PRIMARY_TEXTS = {
+  '準顕在層': '薄毛が気になっているのに、薬の副作用が怖くて踏み出せていませんか？ヒト幹細胞×プラズマレーザーで、飲まない・塗らない・副作用なしの発毛があります。まず0円で体験してみませんか？',
+  '顕在層': 'AGA治療薬の副作用（性欲減退・むくみ）に悩んでいませんか？ヒト幹細胞の成長因子は薬ではありません。体の自然な再生力を使うから副作用がない。今なら0円で体験できます。',
+  '潜在層': 'シャワーの排水溝、最近見ていますか？気になり始めた今が最善のタイミング。0円で頭皮の今の状態を確認できます。判断はその後でいい。',
+  '超潜在層': 'お父さんが薄毛なら、あなたのリスクは約70%。でも今なら0円で頭皮の現状と5年後の予測が分かります。知ることから始めませんか？',
+};
+
+// ============================================================
+// 状態
+// ============================================================
+let currentLayer = '準顕在層';
+let selectedBannerIndex = 1;
+
+// ============================================================
+// 初期化
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  // localStorage から復元
+  const savedLayer = localStorage.getItem('biorepro_layer') || '準顕在層';
+  const savedBanner = parseInt(localStorage.getItem('biorepro_banner') || '1');
+  const savedCR = localStorage.getItem('biorepro_cr') || 'banner';
+  const savedTheme = localStorage.getItem('biorepro_theme') || 'dark';
+
+  if (savedTheme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  selectCRTab(savedCR, true);
+  selectLayer(savedLayer, true);
+
+  // バナーを復元（もしそのレイヤーにあれば）
+  const b = BANNERS.find(b => b.index === savedBanner && b.layer === savedLayer);
+  if (b) selectBanner(b.index);
+  else {
+    const first = BANNERS.find(b => b.layer === savedLayer);
+    if (first) selectBanner(first.index);
+  }
+
+  // Intersection Observer for nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => obs.observe(s));
+});
+
+// ============================================================
+// CR タブ
+// ============================================================
+function selectCRTab(id, silent) {
+  document.querySelectorAll('.cr-tab').forEach(t => {
+    const matches = t.id === 'tab-' + id;
+    t.setAttribute('aria-selected', matches);
+  });
+  document.querySelectorAll('.cr-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'panel-' + id);
+  });
+  if (!silent) localStorage.setItem('biorepro_cr', id);
+}
+
+// ============================================================
+// 層タブ
+// ============================================================
+function selectLayer(layer, silent) {
+  currentLayer = layer;
+  // タブボタン
+  document.querySelectorAll('.layer-tab').forEach(t => {
+    t.setAttribute('aria-selected', t.textContent === layer);
+  });
+  // 説明
+  document.getElementById('layer-desc').textContent = LAYER_DESC[layer] || '';
+  // バナーグリッド描画
+  renderBannerGrid(layer);
+  // 最初のバナーを選択
+  const first = BANNERS.find(b => b.layer === layer);
+  if (first) selectBanner(first.index);
+  if (!silent) localStorage.setItem('biorepro_layer', layer);
+}
+
+// ============================================================
+// バナーグリッド描画
+// ============================================================
+function renderBannerGrid(layer) {
+  const grid = document.getElementById('banner-grid');
+  const filtered = BANNERS.filter(b => b.layer === layer);
+  grid.innerHTML = filtered.map(b => `
+    <div class="banner-thumb ${b.index === selectedBannerIndex ? 'selected' : ''}"
+         id="thumb-${b.index}"
+         onclick="selectBanner(${b.index})"
+         role="button"
+         tabindex="0"
+         aria-label="バナー${b.index} ${b.hookText}">
+      <img src="assets/${b.file}" alt="${b.hookText}"
+        onerror="this.outerHTML='<div style=&quot;background:#f0f0f0;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:#999;font-size:11px;padding:8px;text-align:center;&quot;>画像準備中</div>'">
+      <div class="banner-thumb-info">
+        <div class="banner-thumb-num">#${b.index} · 4:5</div>
+        <div class="banner-thumb-hook">${b.hookText}</div>
+      </div>
+    </div>
+  `).join('');
+  // キーボード
+  grid.querySelectorAll('.banner-thumb').forEach(el => {
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') el.click(); });
+  });
+}
+
+// ============================================================
+// バナー選択
+// ============================================================
+function selectBanner(idx) {
+  selectedBannerIndex = idx;
+  const b = BANNERS.find(b => b.index === idx);
+  if (!b) return;
+
+  // サムネイル選択状態
+  document.querySelectorAll('.banner-thumb').forEach(el => {
+    el.classList.toggle('selected', el.id === 'thumb-' + idx);
+  });
+
+  const imgSrc = 'assets/' + b.file;
+
+  // Instagram モックアップ
+  const igImg = document.getElementById('mock-ig-img');
+  igImg.src = imgSrc;
+  igImg.alt = b.hookText;
+  document.getElementById('mock-ig-caption-text').textContent = PRIMARY_TEXTS[b.layer] || '';
+
+  // Facebook モックアップ
+  const fbImg = document.getElementById('mock-fb-img');
+  fbImg.src = imgSrc;
+  fbImg.alt = b.hookText;
+  document.getElementById('mock-fb-primary').textContent = PRIMARY_TEXTS[b.layer] || '';
+  document.getElementById('mock-fb-headline').textContent = b.hookText;
+
+  // 広告テキストブロック
+  document.getElementById('txt-hook').textContent = b.hookText;
+  document.getElementById('txt-concept').textContent = b.concept;
+  document.getElementById('txt-hypothesis').textContent = b.hypothesis;
+  document.getElementById('txt-primary').textContent = PRIMARY_TEXTS[b.layer] || '';
+
+  // 戦略コンテキスト
+  document.getElementById('ctx-layer').textContent = b.layer;
+  document.getElementById('ctx-concept').textContent = b.concept;
+  document.getElementById('ctx-hook').textContent = b.hook;
+  document.getElementById('ctx-hypothesis').textContent = b.hypothesis;
+
+  localStorage.setItem('biorepro_banner', idx);
+}
+
+// ============================================================
+// ライトボックス
+// ============================================================
+function openLightbox(src, caption) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-caption').textContent = caption;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// バナー画像クリックでライトボックス
+document.addEventListener('click', e => {
+  const thumb = e.target.closest('.banner-thumb');
+  if (thumb && e.target.tagName === 'IMG') {
+    const idx = parseInt(thumb.id.replace('thumb-', ''));
+    const b = BANNERS.find(b => b.index === idx);
+    if (b) openLightbox('assets/' + b.file, `#${b.index} ${b.hookText}`);
+  }
+});
+
+// ============================================================
+// テーマ
+// ============================================================
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  document.documentElement.setAttribute('data-theme', isLight ? 'dark' : 'light');
+  localStorage.setItem('biorepro_theme', isLight ? 'dark' : 'light');
+  if (isLight) document.documentElement.removeAttribute('data-theme');
+}
+</script>
+</body>
+</html>
